@@ -1,0 +1,155 @@
+/**
+ * @name Mikasa Crimson Scarf Edition (ClearVision v7)
+ * @author Custom Zaun Build
+ * @version 7.3.2
+ * @description Koyu kirmizi ve bordo tonlarla uyumlu, karartma ve solukluk sifirlamalari uygulanmis ClearVision v7 temasi.
+ * @source https://github.com/ClearVision/ClearVision-v7
+ */
+
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
+
+:root {
+  /* Karartma yuzdesini sifirlar */
+  --background-shading-percent: 0% !important;
+
+  /* Garanti olmasi icin golgelendirme rengini tamamen seffaf yapar */
+  --background-shading: transparent !important;
+
+  /* Gorselin soluk/gri gorunmemesi icin kontrast */
+  --background-contrast: 100%;
+
+  /* --- KOYU KIRMIZI / BORDO RENK PALETI --- */
+  --main-color: #c81d25;
+  --hover-color: #ff4d5a;
+  --success-color: #ff6b6b;
+  --danger-color: #8b0000;
+  --url-color: #ff5964;
+
+  /* --- ARKA PLAN AYARLARI --- */
+  /* Bu satirdaki URL'yi kendi GitHub raw baglantinla degistirebilirsin */
+  --background-image: url("https://raw.githubusercontent.com/aalarw/jinx-tema/main/mikasa_red2.png");
+  --background-position: center center;
+  --background-size: cover;
+  --background-repeat: no-repeat;
+  --background-attachment: fixed;
+  --background-brightness: 100%;
+  --background-saturation: 105%;
+  --background-blur: 0px;
+  --background-overlay: transparent;
+
+  --home-icon: url("https://clearvision.github.io/icons/discord.svg");
+  --home-position: center;
+  --home-size: 40px;
+
+  --channel-unread: #ff4d5a;
+  --channel-color: rgba(255, 240, 240, 0.92);
+  --channel-text-selected: #ffffff;
+  --muted-color: rgba(255, 210, 215, 0.55);
+
+  --main-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --code-font: Consolas, "Courier New", monospace;
+}
+
+/* ClearVision ve Discord katmanlarindaki koyu kaplamalari kaldir */
+.bg__960e4,
+.bg__960e4::before,
+.bg__960e4::after {
+  background-image: var(--background-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+.bg__960e4::before,
+.bg__960e4::after {
+  background-image: none !important;
+  display: none !important;
+}
+
+.appMount__51fd7,
+.app__160d8,
+.layers__960e4,
+.layer__960e4,
+.base__5e434,
+.content__5e434,
+.chat_f75fb0,
+.chatContent_f75fb0,
+.container__133bf,
+.peopleColumn__133bf,
+.nowPlayingColumn__133bf,
+.sidebar_c48ae8,
+.panels_c48ae8,
+.privateChannels__35e86,
+.scroller__99e7c,
+.emptyCard__133bf,
+.section__00943,
+.container__00943 {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 1. Secili Kanalda Koyu Kirmizi -> Parlak Kirmizi Gecis */
+.modeSelected__2ea32 .link__2ea32 {
+  background: linear-gradient(90deg, rgba(200, 29, 37, 0.48) 0%, rgba(120, 10, 20, 0.25) 100%) !important;
+  border-left: 4px solid #c81d25 !important;
+  box-shadow: 0 0 15px rgba(200, 29, 37, 0.38) !important;
+  transform: skewX(-4deg);
+}
+
+/* 2. Mesaj Yazma Kutusu: Koyu Kirmizi Enerji Cercevesi */
+.channelTextArea_f75fb0 {
+  background: rgba(24, 6, 10, 0.68) !important;
+  border: 1.5px solid #c81d25 !important;
+  box-shadow: 0 0 12px rgba(200, 29, 37, 0.32), inset 0 0 8px rgba(139, 0, 0, 0.2) !important;
+  border-radius: 12px !important;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.channelTextArea_f75fb0:focus-within {
+  border-color: #ff4d5a !important;
+  box-shadow: 0 0 20px rgba(255, 77, 90, 0.55), 0 0 8px rgba(200, 29, 37, 0.45) !important;
+  transform: scale(1.005);
+}
+
+/* 3. Birisi Seni Etiketlediginde (@Mention) Kirmizi Vurgu */
+.mentioned__5126c {
+  background: linear-gradient(90deg, rgba(200, 29, 37, 0.28) 0%, rgba(139, 0, 0, 0.12) 100%) !important;
+  border-left: 4px solid #ff4d5a !important;
+  box-shadow: -3px 0 12px rgba(200, 29, 37, 0.42);
+}
+
+/* 4. Sunucu Ikonlarinin Uzerine Gelince Koyu Kirmizi Halka */
+.wrapper__6e9f8:hover .childWrapper__6e9f8,
+.wrapper__6e9f8.selected__6e9f8 .childWrapper__6e9f8 {
+  background: linear-gradient(135deg, #c81d25, #6e0d16) !important;
+  box-shadow: 0 0 15px rgba(200, 29, 37, 0.65) !important;
+}
+
+/* 5. Kaydirma Cubugu (Scrollbar) Koyu Kirmizi Cift Ton */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff4d5a, #7a0c14) !important;
+  border-radius: 10px !important;
+}
+
+/* 6. Butonlar ve Ayar Anahtarlari */
+.lookFilled__201d5.colorBrand__201d5 {
+  background: linear-gradient(135deg, #c81d25 0%, #6e0d16 100%) !important;
+  border: 1px solid #ff6b78 !important;
+  box-shadow: 0 0 12px rgba(200, 29, 37, 0.5) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+}
+
+.lookFilled__201d5.colorBrand__201d5:hover {
+  background: linear-gradient(135deg, #ff4d5a 0%, #9b111e 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(255, 77, 90, 0.8) !important;
+  color: #ffffff !important;
+}
